@@ -85,41 +85,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:
 .packs-empty-icon{font-size:24px;margin-bottom:8px;opacity:0.4}
 .packs-empty-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
 .packs-empty-sub{font-size:13px;color:var(--text-2);margin-bottom:16px;line-height:1.5}
-.pack-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border);gap:16px}
-.pack-row:last-child{border-bottom:none}
-.pack-row-meta{flex:1;min-width:0}
-.pack-row-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;display:flex;align-items:center;gap:8px}
-.pack-row-status{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
-.pack-row-status.active{background:var(--green-soft);color:var(--green-text)}
-.pack-row-status.trialing{background:var(--amber-soft);color:var(--amber-text)}
-.pack-row-status.past_due{background:var(--rose-soft);color:var(--rose-text)}
-.pack-row-status.canceled{background:var(--surface-3);color:var(--text-3)}
-.pack-row-detail{font-size:12px;color:var(--text-2)}
-.pack-row-detail .mono{font-family:'JetBrains Mono',monospace;font-size:11px}
-.pack-row-actions{display:flex;gap:8px;flex-shrink:0}
-
-.invoice-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
-.invoice-row:last-child{border-bottom:none}
-.invoice-date{font-size:13px;font-weight:600}
-.invoice-amount{font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace}
-.invoice-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
-.status-paid{background:var(--green-soft);color:var(--green-text)}
-.status-pending{background:var(--amber-soft);color:var(--amber-text)}
-
-.mbg-banner{background:linear-gradient(135deg,var(--purple-soft),var(--blue-soft));border:1px solid rgba(124,58,237,0.15);border-radius:var(--radius-sm);padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.mbg-icon{width:36px;height:36px;border-radius:10px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
-.mbg-text{font-size:13px;color:var(--purple-text)}
-.mbg-text strong{display:block;font-size:14px;margin-bottom:2px}
-
-.skeleton{background:linear-gradient(90deg,rgba(0,0,0,0.04) 25%,rgba(0,0,0,0.08) 50%,rgba(0,0,0,0.04) 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite;border-radius:8px;height:20px;margin-bottom:8px}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-@media(max-width:768px){
-  .usage-grid{grid-template-columns:repeat(2,1fr)}
-  .plan-cards{grid-template-columns:1fr}
-  .container{padding:20px}
-  .dash-header{padding:16px 20px}
-}
 </style>
 </head>
 <body>
