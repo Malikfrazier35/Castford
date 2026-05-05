@@ -52,10 +52,6 @@
       "destination": "/site/pricing.html"
     },
     {
-      "source": "/packs",
-      "destination": "/site/packs.html"
-    },
-    {
       "source": "/security",
       "destination": "/site/security.html"
     },
@@ -158,22 +154,6 @@
     {
       "source": "/customizer",
       "destination": "/site/dashboard/customizer-v2.html"
-    },
-    {
-      "source": "/cfo",
-      "destination": "/site/dashboard/cfo.html"
-    },
-    {
-      "source": "/controller",
-      "destination": "/site/dashboard/controller.html"
-    },
-    {
-      "source": "/fpa",
-      "destination": "/site/dashboard/fpa.html"
-    },
-    {
-      "source": "/ceo",
-      "destination": "/site/dashboard/ceo.html"
     }
   ],
   "redirects": [
@@ -200,6 +180,31 @@
     {
       "source": "/upgrade",
       "destination": "/packs",
+      "permanent": true
+    },
+    {
+      "source": "/cfo",
+      "destination": "/home",
+      "permanent": true
+    },
+    {
+      "source": "/controller",
+      "destination": "/home",
+      "permanent": true
+    },
+    {
+      "source": "/fpa",
+      "destination": "/home",
+      "permanent": true
+    },
+    {
+      "source": "/ceo",
+      "destination": "/home",
+      "permanent": true
+    },
+    {
+      "source": "/packs",
+      "destination": "/home",
       "permanent": true
     }
   ]
