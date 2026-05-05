@@ -263,69 +263,7 @@ main{padding:36px 0 80px}
 .tool-card:hover .meta-row .arrow{transform:translateX(4px)}
 
 /* L3 pro pack grid */
-.l3-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-}
-.pack-card{
-  background:var(--s1);border:0.5px solid var(--bdr);
-  border-radius:10px;padding:22px 22px 18px;
-  transition:all .25s var(--ease);
-  position:relative;overflow:hidden;
-  box-shadow:var(--shadow-card);display:flex;flex-direction:column;
-}
-.pack-card:hover{
-  border-color:var(--bdr-strong);
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-card-h);
-}
-.pack-card.locked{background:var(--lock-bg);opacity:0.95}
-.pack-card.locked:hover{opacity:1}
-.pack-card .pack-tag{
-  font-family:var(--m);font-size:9px;
-  font-weight:500;letter-spacing:1.4px;
-  text-transform:uppercase;
-  margin-bottom:14px;
-  display:flex;align-items:center;gap:6px;
-}
-.pack-card.unlocked .pack-tag{color:var(--good)}
-.pack-card.unlocked .pack-tag::before{
-  content:'';width:5px;height:5px;border-radius:50%;background:var(--good);
-}
-.pack-card.locked .pack-tag{color:var(--t4)}
-.pack-card.locked .pack-tag::before{
-  content:'';width:6px;height:8px;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 8' fill='none' stroke='%239AA0B5' stroke-width='1'><rect x='1' y='3.5' width='4' height='3.5' rx='0.5'/><path d='M2 3.5V2.5a1 1 0 0 1 2 0v1'/></svg>") no-repeat center;
-}
-.pack-card h3{
-  font-family:var(--d);font-size:20px;
-  font-weight:700;letter-spacing:-0.5px;
-  color:var(--ink);margin-bottom:6px;line-height:1.2;
-}
-.pack-card .role{
-  font-size:11px;font-family:var(--m);
-  color:var(--t3);letter-spacing:0.5px;
-  text-transform:uppercase;margin-bottom:14px;
-}
-.pack-card p{
-  font-size:12px;color:var(--t2);
-  line-height:1.55;margin-bottom:18px;flex:1;
-}
-.pack-card .pack-action{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-top:14px;border-top:0.5px solid var(--bdr);
-  font-family:var(--m);font-size:10.5px;
-  letter-spacing:0.3px;
-}
-.pack-card .pack-action .price{color:var(--t3)}
-.pack-card .pack-action .cta{
-  font-family:var(--b);font-weight:500;font-size:12px;
-  letter-spacing:0;
-  transition:transform .2s;
-}
-.pack-card.unlocked .pack-action .cta{color:var(--prime-ink)}
-[data-theme="night"] .pack-card.unlocked .pack-action .cta{color:var(--prime)}
-.pack-card.locked .pack-action .cta{color:var(--gold)}
-.pack-card:hover .pack-action .cta{transform:translateX(4px)}
+[data-theme="night"]
 
 /* Footer */
 .foot{
@@ -343,12 +281,10 @@ main{padding:36px 0 80px}
 @media(max-width:1100px){
   .l1-grid{grid-template-columns:1fr 1fr}
   .l1-grid .tool-card.primary{grid-column:span 2}
-  .l3-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:680px){
   .l1-grid{grid-template-columns:1fr}
   .l1-grid .tool-card.primary{grid-column:span 1}
-  .l3-grid{grid-template-columns:1fr}
   .hero h1{font-size:34px}
   .nu-name,.nu-org{display:none}
   .ni{padding:0 20px}
@@ -357,14 +293,13 @@ main{padding:36px 0 80px}
 }
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.hero,.l1-grid,.l3-grid{animation:fadeUp .5s var(--ease) both}
+.hero,.l1-grid,
 .l1-grid{animation-delay:.08s}
 .sect-label{animation:fadeUp .4s var(--ease) both;animation-delay:.05s}
-.l3-grid{animation-delay:.18s}
 
 @media(prefers-reduced-motion:reduce){
-  .hero,.l1-grid,.l3-grid,.sect-label{animation:none}
-  .tool-card,.pack-card{transition:none}
+  .hero,.l1-grid,
+  .tool-card,
 }
 </style>
 </head>
@@ -453,63 +388,10 @@ main{padding:36px 0 80px}
     <a href="/billing" class="tool-card billing" id="billingCard">
       <div class="tag">PLAN</div>
       <h3>Billing &amp; <em>Plan</em></h3>
-      <p>Manage your subscription, view usage, and add pro packs.</p>
+      <p>Manage your subscription, view usage, and update payment method.</p>
       <div class="meta-row">
         <span id="billingMeta">Loading plan…</span>
         <span class="arrow">Manage →</span>
-      </div>
-    </a>
-
-  </div>
-
-  <!-- Section B: L3 Pro Packs (entitlement-gated, populated by JS) -->
-  <div class="sect-label">
-    Pro Packs
-    <span class="meta">EXECUTIVE ROLE WORKSPACES</span>
-  </div>
-  <div class="l3-grid" id="packsGrid">
-
-    <a href="/cfo" class="pack-card" data-pack="cfo">
-      <div class="pack-tag">—</div>
-      <h3>CFO</h3>
-      <div class="role">Strategic finance lead</div>
-      <p>Board-ready dashboards, investor metrics, capital strategy, and the bridge view across your full financial picture.</p>
-      <div class="pack-action">
-        <span class="price">—</span>
-        <span class="cta">—</span>
-      </div>
-    </a>
-
-    <a href="/controller" class="pack-card" data-pack="controller">
-      <div class="pack-tag">—</div>
-      <h3>Controller</h3>
-      <div class="role">Close &amp; compliance</div>
-      <p>Month-end close orchestration, journal entry automation, and audit trail with SOC 2 control mapping.</p>
-      <div class="pack-action">
-        <span class="price">—</span>
-        <span class="cta">—</span>
-      </div>
-    </a>
-
-    <a href="/fpa" class="pack-card" data-pack="fpa">
-      <div class="pack-tag">—</div>
-      <h3>FP&amp;A</h3>
-      <div class="role">Forecasting analyst</div>
-      <p>Driver-based modeling, multi-scenario sensitivity, unit economics, and a formula engine over your GL.</p>
-      <div class="pack-action">
-        <span class="price">—</span>
-        <span class="cta">—</span>
-      </div>
-    </a>
-
-    <a href="/ceo" class="pack-card" data-pack="ceo">
-      <div class="pack-tag">—</div>
-      <h3>CEO</h3>
-      <div class="role">Executive command</div>
-      <p>Quarterly board narrative, milestone tracking, runway extension scenarios, and a one-page command center.</p>
-      <div class="pack-action">
-        <span class="price">—</span>
-        <span class="cta">—</span>
       </div>
     </a>
 
@@ -709,34 +591,13 @@ main{padding:36px 0 80px}
     var tRes = await sb.from('users').select('id', {count:'exact', head:true}).eq('org_id', org.id);
     setTxt('teamMeta', (tRes.count || 1) + ' member' + (tRes.count===1?'':'s'));
   } catch(_){ setTxt('teamMeta', '—'); }
-
-  // 6. PRO PACK ENTITLEMENTS ────────────────────────────────────────────
-  // Fetch which packs this org owns
-  var ownedPacks = {};
-  try {
-    var pkRes = await sb.from('org_pack_purchases').select('pack_slug, status').eq('org_id', org.id).in('status', ['active','trialing']);
-    (pkRes.data || []).forEach(function(p){ ownedPacks[p.pack_slug] = p.status; });
   } catch(e){ console.warn('[workspace-hub] pack lookup failed:', e); }
 
   // Pack pricing (fallback: $599/mo for all unless we wire to product table)
   var PACK_LABELS = {cfo:'CFO', controller:'Controller', fpa:'FP&A', ceo:'CEO'};
   var PACK_PRICES = {cfo:'$599/mo', controller:'$599/mo', fpa:'$599/mo', ceo:'$599/mo'};
 
-  document.querySelectorAll('.pack-card[data-pack]').forEach(function(card){
-    var slug = card.dataset.pack;
-    var owned = !!ownedPacks[slug];
-    // If org plan = enterprise, give them all packs gratis (per existing pricing logic)
-    var enterpriseGratis = (org.plan === 'enterprise');
-    var hasAccess = owned || enterpriseGratis;
-
-    if (hasAccess){
-      card.classList.add('unlocked');
-      card.classList.remove('locked');
-      card.querySelector('.pack-tag').textContent = enterpriseGratis ? 'INCLUDED' : 'OWNED';
-      card.querySelector('.price').textContent = enterpriseGratis ? 'Active in Enterprise plan' : 'Active in your plan';
-      card.querySelector('.cta').textContent = 'Enter →';
-      card.href = '/' + slug;
-    } else {
+  document.querySelectorAll(' else {
       card.classList.add('locked');
       card.classList.remove('unlocked');
       card.querySelector('.pack-tag').textContent = 'AVAILABLE';

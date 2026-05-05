@@ -384,7 +384,6 @@
       { href: '/home',      label: 'Home',      match: ['/home','/workspace'] },
       { href: '/dashboard', label: 'Dashboard', match: ['/dashboard','/live','/livedashboard'] },
       { href: '/team',      label: 'Team',      match: ['/team','/workforce'] },
-      { href: '/packs',     label: 'Packs',     match: ['/packs','/cfo','/controller','/fpa','/ceo'] },
       { href: '/billing',   label: 'Billing',   match: ['/billing'] },
     ];
     var html = '<nav id="cf-shell-globalnav" style="display:flex;align-items:center;gap:2px;margin-left:8px">';
