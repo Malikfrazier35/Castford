@@ -191,15 +191,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:
       </div>
     </div>
   </div>
-
-  <!-- Pro Packs (L3 add-ons) -->
-  <div class="card packs-card" id="packs-card">
-    <div class="card-title">Pro Packs</div>
-    <div class="card-sub">Role-based add-ons for CFO, Controller, FP&amp;A, and CEO. <a href="/packs" style="color:var(--blue);font-weight:600">Browse packs →</a></div>
-    <div id="packs-list">
-      <div class="skeleton" style="height:48px;margin-bottom:8px"></div>
-      <div class="skeleton" style="height:48px"></div>
-    </div>
   </div>
 
   <!-- Plan Comparison (hidden by default) -->
@@ -400,79 +391,7 @@ function regenerateApiKey() { alert('API key regeneration coming soon.'); }
 document.getElementById('invoices-list').innerHTML =
   '<div style="text-align:center;padding:24px;color:var(--text-3);font-size:13px">No invoices yet. Invoices will appear here after your first payment.</div>';
 
-const PACK_LABELS = {
-  cfo: 'CFO Pack',
-  controller: 'Controller Pack',
-  fp_a: 'FP&A Pack',
-  ceo: 'CEO Pack'
-};
-
-async function loadProPacks() {
-  const target = document.getElementById('packs-list');
-  if (!target) return;
-  const token = localStorage.getItem('sb_access_token');
-  if (!token) {
-    target.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-3);font-size:13px">Sign in to view your pro packs.</div>';
-    return;
-  }
-  if (!window.supabase || !window.supabase.createClient) {
-    target.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-3);font-size:13px">Could not load packs (SDK unavailable).</div>';
-    return;
-  }
-  try {
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      global: { headers: { Authorization: 'Bearer ' + token } }
-    });
-    const { data, error } = await sb
-      .from('org_pack_purchases')
-      .select('pack_slug, status, billing_interval, current_period_end, canceled_at, cancel_at_period_end')
-      .order('pack_slug', { ascending: true });
-
-    if (error) throw error;
-
-    const rows = (data || []).filter(r => ['active', 'trialing', 'past_due', 'canceled'].includes(r.status));
-
-    if (rows.length === 0) {
-      target.innerHTML =
-        '<div class="packs-empty">' +
-          '<div class="packs-empty-icon">📦</div>' +
-          '<div class="packs-empty-title">No pro packs yet</div>' +
-          '<div class="packs-empty-sub">Add a role-based pack to unlock CFO, Controller, FP&amp;A, or CEO surfaces.</div>' +
-          '<a href="/packs" class="btn btn-primary" style="display:inline-block;text-decoration:none">Browse pro packs</a>' +
-        '</div>';
-      return;
-    }
-
-    target.innerHTML = rows.map(r => {
-      const label = PACK_LABELS[r.pack_slug] || r.pack_slug;
-      const interval = r.billing_interval === 'annual' ? 'Annual' : 'Monthly';
-      const status = r.status;
-      let detail = '';
-      if (r.cancel_at_period_end && r.current_period_end) {
-        detail = 'Cancels on <span class="mono">' + new Date(r.current_period_end).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</span>';
-      } else if (r.current_period_end) {
-        detail = (interval) + ' · renews <span class="mono">' + new Date(r.current_period_end).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</span>';
-      } else {
-        detail = interval;
-      }
-      return '<div class="pack-row">' +
-        '<div class="pack-row-meta">' +
-          '<div class="pack-row-name">' + label + ' <span class="pack-row-status ' + status + '">' + status.replace('_', ' ') + '</span></div>' +
-          '<div class="pack-row-detail">' + detail + '</div>' +
-        '</div>' +
-        '<div class="pack-row-actions">' +
-          '<button class="btn btn-outline" onclick="manageBilling(this)">Manage</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  } catch (err) {
-    console.warn('loadProPacks error', err);
-    target.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-3);font-size:13px">Could not load pro packs. Try refreshing.</div>';
-  }
-}
-
 loadBilling();
-loadProPacks();
 </script>
 <script src="/site/cf-app-shell.js" defer></script></body>
 </html>
