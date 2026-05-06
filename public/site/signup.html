@@ -771,7 +771,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 
           <ul class="plan-features">
             <li>Unlimited forecast models &amp; scenarios</li>
             <li>Workforce planning &amp; headcount</li>
-            <li>Up to 10 seats · 1 pro pack included</li>
+            <li>Up to 10 seats</li>
             <li>Priority support · audit log</li>
           </ul>
           <button type="button" class="plan-select-btn">Select Growth</button>
@@ -788,7 +788,6 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 
           <div class="plan-billed" data-bill-monthly="Billed monthly" data-bill-annual="Billed annually">Billed annually</div>
           <ul class="plan-features">
             <li>Multi-entity consolidation</li>
-            <li>All pro packs unlocked (CFO, Controller, FP&amp;A, CEO)</li>
             <li>Unlimited seats · SSO/SAML</li>
             <li>Dedicated CSM · SOC 2 report</li>
           </ul>
@@ -905,10 +904,6 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 
                 <span class="s4-detail-k">Connector syncs / mo</span>
                 <span class="s4-detail-v" id="s4DetailSyncs">5,000</span>
               </div>
-              <div class="s4-detail-row">
-                <span class="s4-detail-k">Pro packs included</span>
-                <span class="s4-detail-v" id="s4DetailPacks">1 pack of choice</span>
-              </div>
             </div>
 
             <div class="s4-detail-section">
@@ -916,10 +911,6 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 
               <div class="s4-detail-row">
                 <span class="s4-detail-k">Extra seat <span class="meta">above plan limit</span></span>
                 <span class="s4-detail-v">$29 / seat / mo</span>
-              </div>
-              <div class="s4-detail-row">
-                <span class="s4-detail-k">Additional pro pack <span class="meta">CFO · Controller · FP&amp;A · CEO</span></span>
-                <span class="s4-detail-v">$199 / pack / mo</span>
               </div>
               <div class="s4-detail-row">
                 <span class="s4-detail-k">SSO/SAML <span class="meta">on Growth</span></span>
@@ -1419,11 +1410,11 @@ document.getElementById('step3CtaBtn').addEventListener('click', async ()=>{
 // MBG callout, differentiators. On success, Stripe redirects to return_url.
 const PLAN_DETAILS = {
   starter:  { label:'Starter',  desc:'For early-stage finance teams. Driver-based forecasting, GL connect, email support.', monthly:599,  annual:499,  popular:false, glEst:'~10K / mo',  glSub:'Estimated from company size. Starter covers 50K — you have headroom.',
-              seats:'Up to 5', entities:'Up to 3',  aiQ:'100',    syncs:'500',     packs:'0 (add for $199/mo each)', sso:'Not available' },
+              seats:'Up to 5', entities:'Up to 3',  aiQ:'100',    syncs:'500', sso:'Not available' },
   growth:   { label:'Growth',   desc:'For finance teams scaling fast. Unlimited forecasts, workforce planning, priority support.', monthly:1799, annual:1499, popular:true,  glEst:'~50K / mo',  glSub:'Estimated from company size. Growth covers 200K — you have headroom.',
-              seats:'Up to 25', entities:'Up to 10', aiQ:'1,000',  syncs:'5,000',   packs:'1 pack of choice', sso:'$99 / mo add-on' },
-  business: { label:'Business', desc:'For multi-entity finance orgs. Consolidation, all pro packs, SSO/SAML, dedicated CSM.', monthly:4799, annual:3999, popular:false, glEst:'~200K / mo', glSub:'Estimated from company size. Business covers unlimited — you have headroom.',
-              seats:'Unlimited', entities:'Unlimited', aiQ:'10,000', syncs:'Unlimited', packs:'All 4 packs included', sso:'Included' },
+              seats:'Up to 25', entities:'Up to 10', aiQ:'1,000',  syncs:'5,000', sso:'$99 / mo add-on' },
+  business: { label:'Business', desc:'For multi-entity finance orgs. Consolidation, SSO/SAML, dedicated CSM.', monthly:4799, annual:3999, popular:false, glEst:'~200K / mo', glSub:'Estimated from company size. Business covers unlimited — you have headroom.',
+              seats:'Unlimited', entities:'Unlimited', aiQ:'10,000', syncs:'Unlimited', sso:'Included' },
 };
 
 let _stripeEmbedded = null;
