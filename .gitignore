@@ -42,3 +42,6 @@ castford-diagnose-and-fix.py
 FETCH_HEAD
 .vercel
 .env*.local
+
+# Sentry Config File
+.env.sentry-build-plugin
